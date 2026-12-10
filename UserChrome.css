@@ -57,7 +57,8 @@
 }
 
 /* REDUCE SPACE ABOVE TABS */
-:root { --tab-block-margin: 0px 0 !important; } /* Default=2px */
+/*:root { --tab-block-margin: 0px 0 !important; } /* Default=2px */
+:root { --tab-margin-block: 0px 0 !important; } /* Default=2px */
 
 
 /* NO TAB OVERFLOW */
@@ -69,6 +70,8 @@
 /* INACTIVE TAB 1PX LINE */
 #nav-bar {
    box-shadow: none !important;
+   border-bottom-style: none !important;
+   border-top-style: none !important;
 }
 
 /* REMOVE PADDING ABOVE TABBAR */
@@ -80,6 +83,18 @@
 #alltabs-button {
 	display: none !important;
 }
+/* REMOVE LINE UNDER TABS */
+#navigator-toolbox { 
+	margine-bottom: -1px !important;
+	border-bottom: 0px !important;
+	border-bottom-style: none !important; 
+	border-top-style: none !important;
+}
+.browserContainer { 
+	border-top-style: none !important; 
+	border-bottom-style: none !important;	
+}
+	
 
 /* URL */
 /* REMOVE SEARCH WITH AND VISIT ITEMS */
@@ -119,7 +134,7 @@
 
 /* MOVE URL TEXT INPUT */
 #urlbar-input {
-    margin-left: 10px !important;
+    margin-left: 15px !important;
 }
 
 /* reduce text font size in location/search bar (to what is was on Win7)*/
@@ -144,6 +159,16 @@
   margin-inline-start: -45px; /*Change space before search input */
   opacity: 0;
 }
+
+/* HIDE READER MODE ICON  */
+reader-mode-button {display: none !important;}
+
+/* HIDE PIN TO TASKBAR ICON  */
+#urlbar .urlbar-page-action#taskbar-tabs-button,
+#urlbar hbox#taskbar-tabs-button.urlbar-page-action {
+  display: none !important;
+}
+
 /* CHANGE STAR ICON COLOR */
 #urlbar #star-button:not([starred]) {
   fill: #9059ff !important;
@@ -261,6 +286,9 @@ menupopup > menuitem, menupopup > menu {
 #context-navigation, #context-sep-navigation { 
     display: none !important 
 }
+
+/* Custom Context Menu */
+@import "./context_menu.css";
 	
 /* MINIMIZE WHITE FLASH */
 #browser vbox#appcontent tabbrowser,
@@ -313,8 +341,27 @@ statuspanel #statuspanel-label {
   width: 0 !important;
 }
 
-/* MEGABAR */
+/* MEGABAR / URL BAR / ADDRESS BAR */
+/* Make urlbar appear more compact */
+#searchbar-new[breakout][breakout-extend],
+#urlbar[breakout][breakout-extend] {
+  margin-left: 0 !important;
+  width: var(--urlbar-width) !important;
+  margin-top: calc((var(--urlbar-container-height) - var(--urlbar-height)) / 2) !important;
+}
+.urlbar:not([breakout]){
+  --urlbar-background-border-radius: calc(var(--urlbar-height,32px) / 2) !important;
+  /*--urlbar-joint-background-overlap: 0px !important; */
+  --urlbar-background-border-top-radius-open: var(--urlbar-background-border-radius) !important;
+}
+.urlbar:not([breakout])[popover-open] > .urlbar-background{
+  inset-inline: 0px !important;
+  inset-block-start: 0px !important;
+}
+
 /* disable ugly location bar expanding */ /* CustomCSSforFX - megabar_expanding_breakout_disabled* */
+/* FF 512 - blue border address bar */
+.urlbar-background { outline: none !important }
 
 #urlbar[breakout][breakout-extend] {
   margin-left: 0 !important;
@@ -534,3 +581,87 @@ color: white !important;
 .unified-extensions-item[attention] > .unified-extensions-item-action-button.toolbarbutton-1 > .toolbarbutton-badge-stack {
   background-image: none !important;
 }
+/* --------- URL BAR FIX FF 153.0 ---------
+/* Keep the focused URL bar the same size as its toolbar slot */
+#urlbar[breakout][breakout-extend] {
+  width: var(--urlbar-width, 100%) !important;
+  max-width: var(--urlbar-width, 100%) !important;
+  margin-inline: 0 !important;
+  margin-top: calc(
+    (var(--urlbar-container-height) - var(--urlbar-height)) / 2
+  ) !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+#urlbar[breakout][breakout-extend] > #urlbar-background {
+  inset: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+  animation: none !important;
+}
+
+#urlbar[breakout][breakout-extend] > .urlbar-input-container {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: var(--urlbar-height) !important;
+  min-height: var(--urlbar-height) !important;
+  padding: 1px !important;
+}
+
+/* Keep focus from adding a visible border or shadow */
+#urlbar:focus-within > #urlbar-background {
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Never show identity or tracking-protection icons */
+#urlbar #identity-box,
+#urlbar #tracking-protection-icon-container,
+#urlbar #identity-icon-box,
+#urlbar #identity-permission-box {
+  display: none !important;
+}
+
+/* Align URL/search text to the left without an extra offset */
+#urlbar .urlbar-input-box {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  text-align: left !important;
+}
+
+#urlbar #urlbar-input {
+  width: 100% !important;
+  margin: 0 !important;
+  padding-inline-start: 0 !important;
+  text-align: left !important;
+}
+
+/* Keep the results popup the same width as the URL bar */
+#urlbar[breakout] .urlbarView,
+#urlbar[breakout] .urlbarView-body-outer,
+#urlbar[breakout] .urlbarView-body-inner,
+#urlbar[breakout] #urlbar-results {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+}
+
+/* Compact result rows while allowing taller multi-line results */
+#urlbar[breakout] .urlbarView-row {
+  min-height: 28px !important;
+  padding-block: 0 !important;
+}
+
+#urlbar[breakout] .urlbarView-row-inner {
+  box-sizing: border-box !important;
+  min-height: 28px !important;
+  padding: 2px 4px !important;
+}
+
+#urlbar[breakout] .search-one-offs {
+  padding-block: 0 !important;
+}
+
